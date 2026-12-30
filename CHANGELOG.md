@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- File uploads (`add_attachment()` on every resource, `company.upload_logo()`) are now sent as `multipart/form-data`. The client session's `Content-Type: application/json` was merged back into the request, so Alegra found no file and answered HTTP 400 "El archivo adjunto es un campo obligatorio" (code 1702).
+
 ## [0.10.0] - 2026-11-23
 
 Compared against `0.9.1`. No breaking changes.

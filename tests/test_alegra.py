@@ -604,7 +604,7 @@ class TestAlegraPy(unittest.TestCase):
         client.query("post", "https://api.alegra.com/api/v1/contacts/1/attachment",
                      files={"file": ("a.txt", b"x")})
 
-        self.assertNotIn('Content-Type', mock_request.call_args.kwargs['headers'])
+        self.assertIsNone(mock_request.call_args.kwargs['headers']['Content-Type'])
         self.assertEqual(client.session.headers['Content-Type'], 'application/json')
 
     @patch('requests.Session.request')

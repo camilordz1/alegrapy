@@ -524,7 +524,7 @@ class AlegraClient:
                 _sleep(delay)
                 attempt += 1
 
-    def _request_headers(self, files: Optional[Dict[str, Any]]) -> Dict[str, str]:
+    def _request_headers(self, files: Optional[Dict[str, Any]]) -> Dict[str, Optional[str]]:
         """Build the headers for one request.
 
         The shared ``requests.Session`` must never carry credentials, otherwise concurrent
@@ -541,13 +541,15 @@ class AlegraClient:
         if auth_header:
             headers['Authorization'] = auth_header
         if files:
-            # Let requests determine the Content-Type with boundary for multipart/form-data
-            headers.pop('Content-Type', None)
+            # None, not a missing key: requests merges the session headers back in, and only
+            # None drops the session's application/json so it can set the multipart boundary
+            headers = {k: v for k, v in headers.items() if k.lower() != 'content-type'}
+            headers['Content-Type'] = None
         return headers
 
     def _request_once(self, method: str, url: str, data: Optional[Dict[str, Any]],
                       params: Optional[Dict[str, Any]], files: Optional[Dict[str, Any]],
-                      headers: Dict[str, str]) -> Any:
+                      headers: Dict[str, Optional[str]]) -> Any:
         """Send one attempt and translate the response or transport failure.
 
         Args:

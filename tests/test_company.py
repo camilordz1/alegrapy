@@ -95,7 +95,7 @@ class TestCompany(unittest.TestCase):
         self.assertEqual(kw["method"].lower(), "post")
         self.assertEqual(kw["url"], "https://api.alegra.com/api/v1/company/attachment")
         self.assertIsNone(kw.get("json"))
-        self.assertNotIn("Content-Type", kw["headers"])
+        self.assertIsNone(kw["headers"]["Content-Type"])
         self.assertEqual(
             kw["files"],
             {
