@@ -51,6 +51,7 @@ class TestNumberTemplates(unittest.TestCase):
             "creditNote",
             "debitNote",
             "incomeDebitNote",
+            "supportDocument",
         )
         for doc_type in doc_types:
             with self.subTest(document_type=doc_type):

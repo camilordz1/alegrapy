@@ -11,6 +11,7 @@ DOCUMENT_TYPES = frozenset({
     "creditNote",
     "debitNote",
     "incomeDebitNote",
+    "supportDocument",
 })
 
 

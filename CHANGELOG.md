@@ -13,6 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `Bills.create_once()` and `Bills.reconcile()`: create a bill or support document at most once per dedup key, with the same contract as `Payments`.
+- `number_templates` accepts `document_type="supportDocument"`.
+
 ## [0.10.1] - 2026-12-30
 
 Compared against `0.10.0`.
